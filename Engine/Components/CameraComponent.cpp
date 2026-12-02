@@ -10,8 +10,10 @@ namespace nu
 
 	void CameraComponent::Start()
 	{
-		m_aspectRation = Engine::Get().GetRenderer().GetWidth() / static_cast<float>(Engine::Get().GetRenderer().GetHeight());
-
+		if (m_aspectRatio == 0.0f) 
+		{
+			m_aspectRatio = Engine::Get().GetRenderer().GetWidth() / static_cast<float>(Engine::Get().GetRenderer().GetHeight());
+		}
 	}
 
 	void CameraComponent::Update(float dt)
@@ -19,7 +21,7 @@ namespace nu
 		glm::vec3 forward = m_owner->GetTransform().Forward();
 
 		m_view = glm::lookAtRH(m_owner->GetTransform().position, m_owner->GetTransform().position + forward, glm::vec3{0.0f , 1.0f , 0.0f});
-		m_projection = glm::perspective(glm::radians(m_fov), m_aspectRation, m_nearPlane, m_farPlane);
+		m_projection = glm::perspective(glm::radians(m_fov), m_aspectRatio, m_nearPlane, m_farPlane);
 	}
 	void CameraComponent::Draw(const Renderer& renderer)
 	{
@@ -33,11 +35,13 @@ namespace nu
 		JSON_READ_NAME(value, "fov", m_fov);
 		JSON_READ_NAME(value, "near_plane", m_nearPlane);
 		JSON_READ_NAME(value, "far_plane", m_farPlane);
+		JSON_READ_NAME(value, "aspect_ratio", m_aspectRatio);
 	}
 	void CameraComponent::UpdateGui()
 	{
 		ImGui::DragFloat("Fov", &m_fov, 0.1f);
 		ImGui::DragFloat("Near Plane", &m_nearPlane, 0.1f);
 		ImGui::DragFloat("Far Plane", &m_farPlane, 0.1f);
+		ImGui::DragFloat("Aspect Ratio", &m_aspectRatio, 0.1f);
 	}
 }

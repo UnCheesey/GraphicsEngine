@@ -36,7 +36,7 @@ namespace nu {
 
         void Read(const json::value_t& value)
         {
-            glm::vec3 euler = { 0, 0, 0 };
+            glm::vec3 euler{ 0.0f };
 
             JSON_READ(value, position);
             JSON_READ(value, scale);

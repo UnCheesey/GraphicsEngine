@@ -1,5 +1,8 @@
 #include "Engine.h"
 #include "Core/File.h"
+#include "Resources/ResourceManager.h"
+
+#define RTT
 
 using namespace nu;
 
@@ -10,10 +13,29 @@ int main() {
     // INITIALIZATION
     Engine::Get().Initialize();
 
+    auto& renderer = Engine::Get().GetRenderer();
+
+    auto colorTexture = std::make_shared<Texture>();
+    colorTexture->Create(
+        512,
+        512,
+        SDL_GPU_TEXTUREFORMAT_R8G8B8A8_UNORM,
+        SDL_GPU_TEXTUREUSAGE_COLOR_TARGET | SDL_GPU_TEXTUREUSAGE_SAMPLER,
+        renderer
+    );
+    Resources().AddResource("render_texture", colorTexture);
+
+    auto depthTexture = std::make_shared<Texture>();
+    depthTexture->Create(
+        512,
+        512,
+        SDL_GPU_TEXTUREFORMAT_D32_FLOAT,
+        SDL_GPU_TEXTUREUSAGE_DEPTH_STENCIL_TARGET,
+        renderer
+    );
+
     Scene scene;
     scene.Load("scenes/scene-skybox.json");
-
-    auto& renderer = Engine::Get().GetRenderer();
    
     // MAIN LOOP
     bool quit = false;
@@ -46,14 +68,45 @@ int main() {
         Engine::Get().GetEditor().Update(scene);
 
         // RENDER
-        renderer.BeginFrame();
+#ifndef RTT
+        if (renderer.BeginFrame())
+        {
+            renderer.BeginRenderPass();
 
-        scene.Draw(renderer);
+            scene.Draw(renderer);
 
-        Engine::Get().GetRenderer().EndRenderPass();
-        Engine::Get().GetEditor().Draw(renderer);
+            Engine::Get().GetRenderer().EndRenderPass();
+            Engine::Get().GetEditor().Draw(renderer);
 
-        renderer.EndFrame();
+            renderer.EndFrame();
+        }
+#else
+        if (renderer.BeginFrame())
+        {
+            scene.GetActorByName("CameraA")->SetActive(false);
+            scene.GetActorByName("CameraB")->SetActive(true);
+            scene.GetActorByName("Cube")->SetActive(false);
+
+            // RENDER TO TEXTURE
+            renderer.BeginRenderPass(*colorTexture, *depthTexture);
+            scene.Draw(renderer);
+            Engine::Get().GetRenderer().EndRenderPass();
+
+            scene.GetActorByName("CameraA")->SetActive(true);
+            scene.GetActorByName("CameraB")->SetActive(false);
+            scene.GetActorByName("Cube")->SetActive(true);
+
+
+            // RENDER TO TEXTURE
+            renderer.BeginRenderPass();
+            scene.Draw(renderer);
+            Engine::Get().GetRenderer().EndRenderPass();
+
+            // RENDER TO SCREEN
+            Engine::Get().GetEditor().Draw(renderer);
+            renderer.EndFrame();
+        }
+#endif
     }
 
     // SHUTDOWN

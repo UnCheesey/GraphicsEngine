@@ -25,7 +25,7 @@ namespace nu
 		float m_fov{ 70.0f };
 		float m_nearPlane{ 0.001f };
 		float m_farPlane{ 300.0f };
-		float m_aspectRation{ 16.0f / 9.0f };
+		float m_aspectRatio{ 0 };
 
 	};
 }
