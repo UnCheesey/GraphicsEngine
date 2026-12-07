@@ -13,6 +13,9 @@
     <None Include="uniforms.hlsli">
       <Filter>Shaders</Filter>
     </None>
+    <None Include="utils.hlsli">
+      <Filter>Shaders</Filter>
+    </None>
   </ItemGroup>
   <ItemGroup>
     <CustomBuild Include="color.frag.hlsl">
@@ -60,5 +63,13 @@
     <CustomBuild Include="unlit.vert.hlsl">
       <Filter>Shaders</Filter>
     </CustomBuild>
+  </ItemGroup>
+  <ItemGroup>
+    <FxCompile Include="postprocess.frag.hlsl">
+      <Filter>Shaders</Filter>
+    </FxCompile>
+    <FxCompile Include="fullscreen.vert.hlsl">
+      <Filter>Shaders</Filter>
+    </FxCompile>
   </ItemGroup>
 </Project>

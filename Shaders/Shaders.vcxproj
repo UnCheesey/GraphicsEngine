@@ -134,6 +134,11 @@
   <ItemGroup>
     <None Include="lighting.hlsli" />
     <None Include="uniforms.hlsli" />
+    <None Include="utils.hlsli" />
+  </ItemGroup>
+  <ItemGroup>
+    <FxCompile Include="fullscreen.vert.hlsl" />
+    <FxCompile Include="postprocess.frag.hlsl" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">

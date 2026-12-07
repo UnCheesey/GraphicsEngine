@@ -2,7 +2,8 @@
 #include "Core/File.h"
 #include "Resources/ResourceManager.h"
 
-#define RTT
+//#define RTT
+#define POST_PROCESS
 
 using namespace nu;
 
@@ -17,18 +18,19 @@ int main() {
 
     auto colorTexture = std::make_shared<Texture>();
     colorTexture->Create(
-        512,
-        512,
+        renderer.GetWidth(),
+        renderer.GetHeight(),
         SDL_GPU_TEXTUREFORMAT_R8G8B8A8_UNORM,
         SDL_GPU_TEXTUREUSAGE_COLOR_TARGET | SDL_GPU_TEXTUREUSAGE_SAMPLER,
         renderer
     );
+
     Resources().AddResource("render_texture", colorTexture);
 
     auto depthTexture = std::make_shared<Texture>();
     depthTexture->Create(
-        512,
-        512,
+        renderer.GetWidth(),
+        renderer.GetHeight(),
         SDL_GPU_TEXTUREFORMAT_D32_FLOAT,
         SDL_GPU_TEXTUREUSAGE_DEPTH_STENCIL_TARGET,
         renderer
@@ -68,19 +70,7 @@ int main() {
         Engine::Get().GetEditor().Update(scene);
 
         // RENDER
-#ifndef RTT
-        if (renderer.BeginFrame())
-        {
-            renderer.BeginRenderPass();
-
-            scene.Draw(renderer);
-
-            Engine::Get().GetRenderer().EndRenderPass();
-            Engine::Get().GetEditor().Draw(renderer);
-
-            renderer.EndFrame();
-        }
-#else
+#ifdef RTT
         if (renderer.BeginFrame())
         {
             scene.GetActorByName("CameraA")->SetActive(false);
@@ -97,13 +87,41 @@ int main() {
             scene.GetActorByName("Cube")->SetActive(true);
 
 
-            // RENDER TO TEXTURE
+            // RENDER TO SCREEN
             renderer.BeginRenderPass();
             scene.Draw(renderer);
             Engine::Get().GetRenderer().EndRenderPass();
 
-            // RENDER TO SCREEN
             Engine::Get().GetEditor().Draw(renderer);
+            renderer.EndFrame();
+        }
+#elif defined(POST_PROCESS)
+        if (renderer.BeginFrame())
+        {
+            // RENDER TO TEXTURE
+            renderer.BeginRenderPass(*colorTexture, *depthTexture);
+            scene.Draw(renderer);
+            renderer.EndRenderPass();
+
+            // RENDER TO SCREEN
+            renderer.BeginRenderPass();
+            scene.GetActorByName("PostProcess")->Draw(renderer);
+
+            renderer.EndRenderPass();
+
+            Engine::Get().GetEditor().Draw(renderer);
+            renderer.EndFrame();
+        }
+#else
+        if (renderer.BeginFrame())
+        {
+            renderer.BeginRenderPass();
+
+            scene.Draw(renderer);
+
+            Engine::Get().GetRenderer().EndRenderPass();
+            Engine::Get().GetEditor().Draw(renderer);
+
             renderer.EndFrame();
         }
 #endif
