@@ -13,7 +13,8 @@ static const uint   GRAYSCALE   = 1,
                     VIGNETTE    = 32,
                     POSTERIZE   = 64,
                     PIXELATE    = 128,
-                    WAVE        = 256;
+                    WAVE        = 256,
+                    BRIGHTNESS  = 512;
 
 struct Material
 {

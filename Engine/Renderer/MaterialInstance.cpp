@@ -127,17 +127,21 @@ namespace nu
 		}
 		else if (m_material->GetMaterialType() == MaterialType::PostProcess)
 		{
-			ImGui::DragFloat("Param 1", &m_data.params[1], 0.1f);
+			ImGui::DragFloat("Brightness", &m_data.params[1], 0.1f);
 
+			ImGui::CheckboxFlags("Pixelate", &m_data.iparams[0], (uint32_t)PostProcess::PIXELATE);
+			ImGui::CheckboxFlags("Wave", &m_data.iparams[0], (uint32_t)PostProcess::WAVE);
 			ImGui::CheckboxFlags("Grayscale", &m_data.iparams[0], (uint32_t)PostProcess::GRAYSCALE);
 			ImGui::CheckboxFlags("Invert", &m_data.iparams[0], (uint32_t)PostProcess::INVERT);
 			ImGui::CheckboxFlags("Tint", &m_data.iparams[0], (uint32_t)PostProcess::TINT);
 			ImGui::CheckboxFlags("Grain", &m_data.iparams[0], (uint32_t)PostProcess::GRAIN);
-			ImGui::CheckboxFlags("ScanLine", &m_data.iparams[0], (uint32_t)PostProcess::SCANLINE);
+			ImGui::CheckboxFlags("Scanline", &m_data.iparams[0], (uint32_t)PostProcess::SCANLINE);
 			ImGui::CheckboxFlags("Vignette", &m_data.iparams[0], (uint32_t)PostProcess::VIGNETTE);
 			ImGui::CheckboxFlags("Posterize", &m_data.iparams[0], (uint32_t)PostProcess::POSTERIZE);
-			ImGui::CheckboxFlags("Pixelate", &m_data.iparams[0], (uint32_t)PostProcess::PIXELATE);
-			ImGui::CheckboxFlags("Wave", &m_data.iparams[0], (uint32_t)PostProcess::WAVE);
+			if (m_data.iparams[0] & (uint32_t)PostProcess::POSTERIZE)
+			{
+				ImGui::DragFloat("Posterize Level", &m_data.params[2], 0.1f, 1.0f);
+			}
 		}
 
 		ImGui::ColorEdit4("Base Color", glm::value_ptr(m_data.baseColor));

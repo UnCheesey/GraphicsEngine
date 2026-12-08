@@ -98,15 +98,17 @@ int main() {
 #elif defined(POST_PROCESS)
         if (renderer.BeginFrame())
         {
+            auto postProcess = scene.GetActorByName("PostProcess");
             // RENDER TO TEXTURE
+            postProcess->SetActive(false);
             renderer.BeginRenderPass(*colorTexture, *depthTexture);
             scene.Draw(renderer);
             renderer.EndRenderPass();
 
             // RENDER TO SCREEN
+            postProcess->SetActive(true);
             renderer.BeginRenderPass();
-            scene.GetActorByName("PostProcess")->Draw(renderer);
-
+            postProcess->Draw(renderer);
             renderer.EndRenderPass();
 
             Engine::Get().GetEditor().Draw(renderer);

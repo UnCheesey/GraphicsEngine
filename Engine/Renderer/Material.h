@@ -15,7 +15,8 @@ namespace nu
 		VIGNETTE	= (1 << 5),
 		POSTERIZE	= (1 << 6),
 		PIXELATE	= (1 << 7),
-		WAVE		= (1 << 8)
+		WAVE		= (1 << 8),
+		BRIGHTNESS	= (1 << 9)
 	};
 
 	enum class MaterialType
