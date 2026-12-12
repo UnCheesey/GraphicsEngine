@@ -3,6 +3,6 @@
 	"material": "materials/refraction.material.json",
 	"params": [1.33, 0, 0, 0],
 	"textures": {
-		"cube_map": "textures/skybox/cubemap.json"
+		"cube_map": "textures/skybox_gotham/cubemap.json"
 	}
 }

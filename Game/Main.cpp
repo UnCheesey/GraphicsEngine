@@ -3,7 +3,7 @@
 #include "Resources/ResourceManager.h"
 
 //#define RTT
-#define POST_PROCESS
+#define POST_RTT
 
 using namespace nu;
 
@@ -25,6 +25,15 @@ int main() {
         renderer
     );
 
+    auto rttColorTexture = std::make_shared<Texture>();
+    rttColorTexture->Create(
+        renderer.GetWidth(),
+        renderer.GetHeight(),
+        SDL_GPU_TEXTUREFORMAT_R8G8B8A8_UNORM,
+        SDL_GPU_TEXTUREUSAGE_COLOR_TARGET | SDL_GPU_TEXTUREUSAGE_SAMPLER,
+        renderer);
+
+    Resources().AddResource("rtt_texture", rttColorTexture);
     Resources().AddResource("render_texture", colorTexture);
 
     auto depthTexture = std::make_shared<Texture>();
@@ -37,7 +46,7 @@ int main() {
     );
 
     Scene scene;
-    scene.Load("scenes/scene-skybox.json");
+    scene.Load("scenes/scene-final.json");
    
     // MAIN LOOP
     bool quit = false;
@@ -114,6 +123,37 @@ int main() {
             Engine::Get().GetEditor().Draw(renderer);
             renderer.EndFrame();
         }
+#elif defined(POST_RTT)
+        if (renderer.BeginFrame())
+        {
+            auto postProcess = scene.GetActorByName("PostProcess");
+            postProcess->SetActive(false);
+
+            scene.GetActorByName("CameraA")->SetActive(false);
+            scene.GetActorByName("CameraB")->SetActive(true);
+            scene.GetActorByName("Cube")->SetActive(false);
+
+            renderer.BeginRenderPass(*rttColorTexture, *depthTexture);
+            scene.Draw(renderer);
+            renderer.EndRenderPass();
+
+            scene.GetActorByName("CameraA")->SetActive(true);
+            scene.GetActorByName("CameraB")->SetActive(false);
+            scene.GetActorByName("Cube")->SetActive(true);
+
+            renderer.BeginRenderPass(*colorTexture, *depthTexture);
+            scene.Draw(renderer);
+            renderer.EndRenderPass();
+
+            postProcess->SetActive(true);
+            renderer.BeginRenderPass();
+            postProcess->Draw(renderer);
+            renderer.EndRenderPass();
+
+            Engine::Get().GetEditor().Draw(renderer);
+            renderer.EndFrame();
+        }
+
 #else
         if (renderer.BeginFrame())
         {

@@ -1,0 +1,8 @@
+{
+	"type": "material_instance",
+	"material": "materials/phong.material.json",
+	"base_color": [ 0.25, 0.28, 0.32 ],
+	"specular_color": [ 0.05, 0.05, 0.05 ],
+	"tiling": [ 500, 500 ],
+	"textures": { "base_map": "textures/ground_tiles.jpeg" }
+}

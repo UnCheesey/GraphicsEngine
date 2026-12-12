@@ -1,0 +1,496 @@
+{
+  "actors": [
+    {
+      "name": "CameraA",
+      "type": "Actor",
+      "tag": "Camera",
+      "active": true,
+      "transform": {
+        "position": [ 0, 5, 0 ],
+        "rotation": [ 0, 0, 0 ],
+        "scale": [ 1, 1, 1 ]
+      },
+      "components": [
+        {
+          "type": "CameraComponent",
+          "fov": 70,
+          "near_plane": 0.1,
+          "far_plane": 5000
+        },
+        {
+          "type": "CameraControllerComponent",
+          "speed": 10,
+          "sensitivity": 0.4
+        }
+      ]
+    },
+    {
+      "name": "CameraB",
+      "type": "Actor",
+      "tag": "Camera",
+      "active": false,
+      "transform": {
+        "position": [ 180, 50, 0 ],
+        "rotation": [ 0, 90, 0 ],
+        "scale": [ 1, 1, 1 ]
+      },
+      "components": [
+        {
+          "type": "CameraComponent",
+          "fov": 70,
+          "near_plane": 0.001,
+          "far_plane": 5000,
+          "aspect_ratio": 1
+        }
+      ]
+    },
+    {
+      "name": "Light1",
+      "type": "Actor",
+      "tag": "Light",
+      "transform": {
+        "rotation": [ -60, 30, 0 ]
+      },
+      "components": [
+        {
+          "type": "LightComponent",
+          "light_type": "directional",
+          "color": [ 0.5, 0.5, 0.5 ],
+          "intensity": 1.0
+        }
+      ]
+    },
+    {
+      "name": "Light2",
+      "type": "Actor",
+      "tag": "Light",
+      "transform": {
+        "position": [ 5, 5, 0 ]
+      },
+      "components": [
+        {
+          "type": "LightComponent",
+          "light_type": "point",
+          "color": [ 1, 1, 1 ],
+          "intensity": 1.0,
+          "range": 40.0
+        }
+      ]
+    },
+    {
+      "name": "Skybox",
+      "type": "Actor",
+      "tag": "Skybox",
+      "components": [
+        {
+          "type": "ModelComponent",
+          "model": "models/cube.obj",
+          "materials": [ "materials/skybox.instance.json" ]
+        }
+      ]
+    },
+    {
+      "name": "Building",
+      "type": "Actor",
+      "tag": "Building",
+      "transform": {
+        "position": [ 20.5, 0, -16.7 ],
+        "scale": [ 2, 2, 2 ]
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "model": "models/gotham-apartment/scene.gltf"
+        }
+      ]
+    },
+    {
+      "name": "Building1",
+      "type": "Actor",
+      "tag": "Building",
+      "transform": {
+        "position": [ 15.6, 0, -16.7 ],
+        "scale": [ 2, 2, 2 ]
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "model": "models/gotham-apartment/scene.gltf"
+        }
+      ]
+    },
+    {
+      "name": "Building2",
+      "type": "Actor",
+      "tag": "Building",
+      "transform": {
+        "position": [ 10.7, 0, -16.7 ],
+        "scale": [ 2, 2, 2 ]
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "model": "models/gotham-apartment/scene.gltf"
+        }
+      ]
+    },
+    {
+      "name": "Building3",
+      "type": "Actor",
+      "tag": "Building",
+      "transform": {
+        "position": [ 5.8, 0, -16.7 ],
+        "scale": [ 2, 2, 2 ]
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "model": "models/gotham-apartment/scene.gltf"
+        }
+      ]
+    },
+    {
+      "name": "Building4",
+      "type": "Actor",
+      "tag": "Building",
+      "transform": {
+        "position": [ 0.7, 0, -16.7 ],
+        "scale": [ 2, 2, 2 ]
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "model": "models/gotham-apartment/scene.gltf"
+        }
+      ]
+    },
+    {
+      "name": "Building5",
+      "type": "Actor",
+      "tag": "Building",
+      "transform": {
+        "position": [ -4.2, 0, -16.7 ],
+        "scale": [ 2, 2, 2 ]
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "model": "models/gotham-apartment/scene.gltf"
+        }
+      ]
+    },
+    {
+      "name": "Building6",
+      "type": "Actor",
+      "tag": "Building",
+      "transform": {
+        "position": [ -9.1, 0, -16.7 ],
+        "scale": [ 2, 2, 2 ]
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "model": "models/gotham-apartment/scene.gltf"
+        }
+      ]
+    },
+    {
+      "name": "Building7",
+      "type": "Actor",
+      "tag": "Building",
+      "transform": {
+        "position": [ -14, 0, -16.7 ],
+        "scale": [ 2, 2, 2 ]
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "model": "models/gotham-apartment/scene.gltf"
+        }
+      ]
+    },
+    {
+      "name": "Building8",
+      "type": "Actor",
+      "tag": "Building",
+      "transform": {
+        "position": [ -14.7, 0, 10.5 ],
+        "rotation": [ 0, 180, 0 ],
+        "scale": [ 2, 2, 2 ]
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "model": "models/gotham-apartment/scene.gltf"
+        }
+      ]
+    },
+    {
+      "name": "Building9",
+      "type": "Actor",
+      "tag": "Building",
+      "transform": {
+        "position": [ -9.8, 0, 10.5 ],
+        "rotation": [ 0, 180, 0 ],
+        "scale": [ 2, 2, 2 ]
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "model": "models/gotham-apartment/scene.gltf"
+        }
+      ]
+    },
+    {
+      "name": "Building10",
+      "type": "Actor",
+      "tag": "Building",
+      "transform": {
+        "position": [ -4.9, 0, 10.5 ],
+        "rotation": [ 0, 180, 0 ],
+        "scale": [ 2, 2, 2 ]
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "model": "models/gotham-apartment/scene.gltf"
+        }
+      ]
+    },
+    {
+      "name": "Building11",
+      "type": "Actor",
+      "tag": "Building",
+      "transform": {
+        "position": [ 0, 0, 10.5 ],
+        "rotation": [ 0, 180, 0 ],
+        "scale": [ 2, 2, 2 ]
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "model": "models/gotham-apartment/scene.gltf"
+        }
+      ]
+    },
+    {
+      "name": "Building12",
+      "type": "Actor",
+      "tag": "Building",
+      "transform": {
+        "position": [ 5.1, 0, 10.5 ],
+        "rotation": [ 0, 180, 0 ],
+        "scale": [ 2, 2, 2 ]
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "model": "models/gotham-apartment/scene.gltf"
+        }
+      ]
+    },
+    {
+      "name": "Building13",
+      "type": "Actor",
+      "tag": "Building",
+      "transform": {
+        "position": [ 10, 0, 10.5 ],
+        "rotation": [ 0, 180, 0 ],
+        "scale": [ 2, 2, 2 ]
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "model": "models/gotham-apartment/scene.gltf"
+        }
+      ]
+    },
+    {
+      "name": "Building14",
+      "type": "Actor",
+      "tag": "Building",
+      "transform": {
+        "position": [ 14.9, 0, 10.5 ],
+        "rotation": [ 0, 180, 0 ],
+        "scale": [ 2, 2, 2 ]
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "model": "models/gotham-apartment/scene.gltf"
+        }
+      ]
+    },
+    {
+      "name": "Building15",
+      "type": "Actor",
+      "tag": "Building",
+      "transform": {
+        "position": [ 19.8, 0, 10.5 ],
+        "rotation": [ 0, 180, 0 ],
+        "scale": [ 2, 2, 2 ]
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "model": "models/gotham-apartment/scene.gltf"
+        }
+      ]
+    },
+    {
+      "name": "Streets",
+      "type": "Actor",
+      "tag": "Streets",
+      "transform": {
+        "position": [ 0, 0, 0 ]
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "model": "models/gotham-streets/gotham_streets.gltf"
+        }
+      ]
+    },
+    {
+      "name": "Batman",
+      "type": "Actor",
+      "tag": "Batman",
+      "transform": {
+        "position": [ 1.3, 11, -12.4 ],
+        "rotation": [ -90, 0, 0 ],
+        "scale": [ 1.3, 1.3, 1.3 ]
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "model": "models/batman/scene.gltf"
+        }
+      ]
+    },
+    {
+      "name": "RedHood",
+      "type": "Actor",
+      "tag": "RedHood",
+      "transform": {
+        "position": [ 0.3, 1, 6.1 ],
+        "rotation": [ 0, -180, 0 ]
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "model": "models/redhood.obj",
+          "materials": [ "materials/redhood.instance.json" ]
+        }
+      ]
+    },
+    {
+      "name": "PoliceCar",
+      "type": "Actor",
+      "tag": "Car",
+      "transform": {
+        "position": [ 0, 0.05, 0 ],
+        "rotation": [ 90, 90, 0 ],
+        "scale": [ 0.01, 0.01, 0.01 ]
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "model": "models/police-car/scene.gltf"
+        }
+      ]
+    },
+    {
+      "name": "Ogre",
+      "type": "Actor",
+      "active": true,
+      "transform": {
+        "position": [ 90, 22, 0 ],
+        "rotation": [0, -90, 0],
+        "scale": [30, 30, 30]
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "model": "models/ogre.obj",
+          "materials": [ "materials/ogre-normal.instance.json" ]
+        }
+      ]
+    },
+    {
+      "name": "ReflectionSphere",
+      "type": "Actor",
+      "active": true,
+      "transform": {
+        "position": [ -80, 30, 9 ],
+        "scale": [ 30, 30, 30 ]
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "model": "models/sphere.obj",
+          "materials": [ "materials/reflection.instance.json" ]
+        }
+      ]
+    },
+    {
+      "name": "RefractionSphere",
+      "type": "Actor",
+      "active": true,
+      "transform": {
+        "position": [ 18, 30, -135 ],
+        "scale": [ 30, 30, 30 ]
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "model": "models/Sphere.obj",
+          "materials": [ "materials/refraction.instance.json" ]
+        }
+      ]
+    },
+    {
+      "name": "Cube",
+      "type": "Actor",
+      "active": true,
+      "transform": {
+        "position": [ 42, 30, 130 ],
+        "scale": [ 30, 30, 30 ]
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "model": "models/cube.obj",
+          "materials": [ "materials/rtt.instance.json" ]
+        }
+      ]
+    },
+    {
+      "name": "Floor",
+      "type": "Actor",
+      "tag": "Floor",
+      "transform": {
+        "position": [ 0, -0.1, 0 ],
+        "scale": [ 1000, 0.1, 1000 ]
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "model": "models/plane.obj",
+          "materials": [ "materials/ground.instance.json" ]
+        }
+      ]
+    },
+    {
+      "name": "PostProcess",
+      "type": "Actor",
+      "active": true,
+      "components": [
+        {
+          "type": "ModelComponent",
+          "model": "models/quad.obj",
+          "materials": [ "materials/postprocess.instance.json" ]
+        }
+      ]
+    }
+  ]
+}

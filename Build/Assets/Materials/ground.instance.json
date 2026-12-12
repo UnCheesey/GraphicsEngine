@@ -1,10 +1,11 @@
 {
 	"type": "material_instance",
-	"material": "materials/multi.material.json",
-	"tiling": [ 1, 1 ],
+	"material": "materials/phong.material.json",
+	"base_color": [ 0.25, 0.28, 0.32 ],
+	"specular_color": [ 0.05, 0.05, 0.05 ],
+	"tiling": [ 5000, 5000 ],
+	"offset": [1.0, 1.0],
 	"textures": {
-		"base1_map": "textures/rock.png",
-		"base2_map": "textures/grass.png",
-		"base3_map": "textures/rocks_diffuse.jpg"
+		"base_map": "textures/grass.png"
 	}
 }

@@ -182,6 +182,7 @@
     </ProjectReference>
   </ItemGroup>
   <ItemGroup>
+    <None Include="..\Build\Assets\Materials\ground-tile.instance.json" />
     <None Include="..\Build\Assets\Materials\ground.instance.json" />
     <None Include="..\Build\Assets\Materials\lava-normal.instance.json" />
     <None Include="..\Build\Assets\Materials\lava.instance.json" />
@@ -202,6 +203,7 @@
     <None Include="..\Build\Assets\Materials\skybox.instance.json" />
     <None Include="..\Build\Assets\Materials\skybox.material.json" />
     <None Include="..\Build\Assets\Materials\squirrel.instance.json" />
+    <None Include="..\Build\Assets\Scenes\scene-final.json" />
     <None Include="..\Build\Assets\Scenes\scene-helmet.json" />
     <None Include="..\Build\Assets\Scenes\scene-skybox.json" />
     <None Include="..\Build\Assets\Scenes\scene.json" />

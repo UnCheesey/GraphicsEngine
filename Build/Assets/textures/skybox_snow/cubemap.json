@@ -1,0 +1,10 @@
+{
+  "faces": [
+    "textures/skybox_snow/posx.jpg",
+    "textures/skybox_snow/negx.jpg",
+    "textures/skybox_snow/posy.jpg",
+    "textures/skybox_snow/negy.jpg",
+    "textures/skybox_snow/posz.jpg",
+    "textures/skybox_snow/negz.jpg"
+  ]
+}

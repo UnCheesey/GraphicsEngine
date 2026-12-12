@@ -1,0 +1,10 @@
+{
+  "faces": [
+    "textures/skybox_gotham/posx.png",
+    "textures/skybox_gotham/negx.png",
+    "textures/skybox_gotham/posy.png",
+    "textures/skybox_gotham/negy.png",
+    "textures/skybox_gotham/posz.png",
+    "textures/skybox_gotham/negz.png"
+  ]
+}
